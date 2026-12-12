@@ -1,5 +1,5 @@
 
-# Sistem Informasi Desa · Kelompok 4 (Kasus No. X)
+# Sistem Informasi Desa - Kelompok 4 (Kasus No. 4)
 
 Sistem Informasi Desa dirancang sebagai media terpusat untuk membantu pemerintah desa menyampaikan informasi kepada masyarakat. Sistem ini diharapkan memudahkan masyarakat memperoleh informasi desa secara lebih terstruktur.
 
