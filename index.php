@@ -1,7 +1,7 @@
 <?php
 // Buku tamu (aplikasi acuan P5 sampai Tugas Besar): PHP + PDO + PostgreSQL.
 // Konfigurasi dari environment variable DATABASE_URL (P5 slide 24).
-const PEMILIK = "24161562010 - GUSTA ANDIKA WAHYU PRATAMA"; // ganti dengan NIM dan nama sendiri
+const PEMILIK = "Kelompok 4 - Sistem Informasi Desa"; // ganti dengan NIM dan nama sendiri
 const VERSI = "2.0"; // dinaikkan saat rolling update (P8)
 
 // DATABASE_URL = postgresql://user:pass@host:5432/db?sslmode=require
