@@ -1,7 +1,7 @@
 
 # 0002 · Memilih PostgreSQL Terkelola untuk Sistem Informasi Desa
 
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 
