@@ -1,7 +1,7 @@
 
 # 0003 · Memilih AWS Region Jakarta untuk Sistem Informasi Desa
 
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 
