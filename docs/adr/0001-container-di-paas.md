@@ -1,6 +1,6 @@
 # 0001 · Memilih Model PaaS untuk Sistem Informasi Desa
 
-Status: Diusulkan · Tanggal: 2026-12-16
+Status: Diterima · Tanggal: 2026-12-16
 
 ## Konteks
 
