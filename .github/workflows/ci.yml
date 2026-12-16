@@ -47,7 +47,7 @@ jobs:
             --arg image "$IMAGE" \
             '{query: $query, variables: {serviceId: $serviceId, environmentId: $environmentId, input: {source: {image: $image}}}}')"
           UPDATE_RESPONSE="$(curl --fail-with-body --silent --show-error "$API_URL" \
-            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Project-Access-Token: $RAILWAY_TOKEN" \
             -H "Content-Type: application/json" \
             --data "$UPDATE_PAYLOAD")"
           printf '%s' "$UPDATE_RESPONSE" | jq -e '((.errors // []) | length == 0) and (.data.serviceInstanceUpdate == true)' >/dev/null
@@ -62,8 +62,9 @@ jobs:
             --arg environmentId "$RAILWAY_ENVIRONMENT_ID" \
             '{query: $query, variables: {serviceId: $serviceId, environmentId: $environmentId}}')"
           DEPLOY_RESPONSE="$(curl --fail-with-body --silent --show-error "$API_URL" \
-            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Project-Access-Token: $RAILWAY_TOKEN" \
             -H "Content-Type: application/json" \
             --data "$DEPLOY_PAYLOAD")"
           DEPLOYMENT_ID="$(printf '%s' "$DEPLOY_RESPONSE" | jq -er 'select((.errors // []) | length == 0) | .data.serviceInstanceDeployV2')"
           echo "Railway deployment ID: $DEPLOYMENT_ID"
+
