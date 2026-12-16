@@ -1,4 +1,3 @@
-
 # .github/workflows/ci.yml (P10 slide 7-9): build -> test -> push -> deploy
 name: ci-cd
 on:
@@ -28,3 +27,43 @@ jobs:
           echo "${{ secrets.GITHUB_TOKEN }}" \
             | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           docker push "$IMAGE"
+      - name: Deploy
+        if: github.event_name == 'push'
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE_ID: 8af8e9be-0a33-4a0b-bbb9-185192f8e909
+          RAILWAY_ENVIRONMENT_ID: 522d2092-bc93-4bdb-9eae-defa161c05c4
+        run: |
+          set -euo pipefail
+          API_URL="https://backboard.railway.com/graphql/v2"
+
+          UPDATE_QUERY='mutation UpdateImage($serviceId: String!, $environmentId: String!, $input: ServiceInstanceUpdateInput!) {
+            serviceInstanceUpdate(serviceId: $serviceId, environmentId: $environmentId, input: $input)
+          }'
+          UPDATE_PAYLOAD="$(jq -n \
+            --arg query "$UPDATE_QUERY" \
+            --arg serviceId "$RAILWAY_SERVICE_ID" \
+            --arg environmentId "$RAILWAY_ENVIRONMENT_ID" \
+            --arg image "$IMAGE" \
+            '{query: $query, variables: {serviceId: $serviceId, environmentId: $environmentId, input: {source: {image: $image}}}}')"
+          UPDATE_RESPONSE="$(curl --fail-with-body --silent --show-error "$API_URL" \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "$UPDATE_PAYLOAD")"
+          printf '%s' "$UPDATE_RESPONSE" | jq -e '((.errors // []) | length == 0) and (.data.serviceInstanceUpdate == true)' >/dev/null
+          echo "Railway source image updated to $IMAGE"
+
+          DEPLOY_QUERY='mutation DeployService($serviceId: String!, $environmentId: String!) {
+            serviceInstanceDeployV2(serviceId: $serviceId, environmentId: $environmentId)
+          }'
+          DEPLOY_PAYLOAD="$(jq -n \
+            --arg query "$DEPLOY_QUERY" \
+            --arg serviceId "$RAILWAY_SERVICE_ID" \
+            --arg environmentId "$RAILWAY_ENVIRONMENT_ID" \
+            '{query: $query, variables: {serviceId: $serviceId, environmentId: $environmentId}}')"
+          DEPLOY_RESPONSE="$(curl --fail-with-body --silent --show-error "$API_URL" \
+            -H "Authorization: Bearer $RAILWAY_TOKEN" \
+            -H "Content-Type: application/json" \
+            --data "$DEPLOY_PAYLOAD")"
+          DEPLOYMENT_ID="$(printf '%s' "$DEPLOY_RESPONSE" | jq -er 'select((.errors // []) | length == 0) | .data.serviceInstanceDeployV2')"
+          echo "Railway deployment ID: $DEPLOYMENT_ID"
