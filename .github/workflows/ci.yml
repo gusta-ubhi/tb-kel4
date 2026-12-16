@@ -1,0 +1,30 @@
+
+# .github/workflows/ci.yml (P10 slide 7-9): build -> test -> push -> deploy
+name: ci-cd
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }  # PR: build + test saja
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Nama image
+        run: |
+          REPO="${GITHUB_REPOSITORY,,}"
+          echo "IMAGE=ghcr.io/$REPO:${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+      - name: Build
+        run: docker build -t "$IMAGE" .
+      - name: Test
+        run: |
+          docker compose up -d --wait
+          curl -fsS --retry 3 --retry-connrefused localhost:8080/health
+      # P12: langkah Scan (Trivy, composer audit) disisipkan di sini
+      - name: Push ke GHCR
+        if: github.event_name == 'push'
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" \
+            | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker push "$IMAGE"
