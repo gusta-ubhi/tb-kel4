@@ -32,7 +32,7 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           RAILWAY_SERVICE_ID: 8af8e9be-0a33-4a0b-bbb9-185192f8e909
-          RAILWAY_ENVIRONMENT_ID: 522d2092-bc93-4bdb-9eae-defa161c05c4
+          RAILWAY_ENVIRONMENT_ID: 522d2092-bc93-4bcb-9eae-defa161c05c4
         run: |
           set -euo pipefail
           API_URL="https://backboard.railway.com/graphql/v2"
