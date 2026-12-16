@@ -20,6 +20,7 @@ Buku tamu dari repo `cc-24161562010-app` milik GUSTA ANDIKA WAHYU PRATAMA, dipil
 
 - Docker Compose (P7): `docker compose up -d --build`, buka `localhost:8080`
 - Kubernetes (P8): manifest di `k8s/app.yaml`
+- Railway (P10): [Buka aplikasi](https://tb-kel4-production.up.railway.app)
 
 ## Dokumen desain
 
