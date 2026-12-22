@@ -17,7 +17,15 @@ docker compose logs app --tail 20  # lab: PHP Fatal error / SQLSTATE?
 - Production: tab Logs Render; deploy dalam 1 jam terakhir? (tab Actions)
 
 ## 3. Mitigasi (jika ... maka ...)
-- db mati -> nyalakan db (lab: docker compose start db), tunggu /health 200
+- db mati -> nyalakan db, periksa kondisi database, dan tunggu /health 200.
+
+```bash
+docker compose start db
+docker compose ps
+curl -s -o /dev/null -w "%{http_code}\n" $URL/health
+```
+
+- Jika database sudah healthy dan /health menjawab 200, pantau alert hingga kembali Normal.
 - deploy < 1 jam lalu -> rollback (langkah 5)
 
 ## 4. Eskalasi
