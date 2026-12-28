@@ -1,0 +1,17 @@
+# .github/dependabot.yml (P12 slide 19): PR otomatis bila ada versi aman
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule: { interval: "weekly" }
+    cooldown: { default-days: 7 }
+
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule: { interval: "weekly" }
+    cooldown: { default-days: 7 }
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule: { interval: "weekly" }
+    cooldown: { default-days: 7 }
