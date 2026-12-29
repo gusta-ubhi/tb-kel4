@@ -1,6 +1,5 @@
-
 # Runbook · Alert: error rate 5xx > 5% (pending 30 s)
-Pemilik: Kelompok 4 · Diperbarui: 2026-12-23
+Pemilik: Kelompok 4 · Diperbarui: 2026-12-29
 Grafana: Alerting > Alert rules > tb-kel4 > error rate 5xx > 5%
 
 ## 1. Gejala dan dasbor
@@ -14,7 +13,7 @@ curl -s -o /dev/null -w "%{http_code}\n" $URL/health
 docker compose ps                  # lab: db Up (healthy)?
 docker compose logs app --tail 20  # lab: PHP Fatal error / SQLSTATE?
 ```
-- Production: tab Logs Render; deploy dalam 1 jam terakhir? (tab Actions)
+- Production: periksa log layanan Railway dan deployment dalam 1 jam terakhir (tab Actions GitHub).
 
 ## 3. Mitigasi (jika ... maka ...)
 - db mati -> nyalakan db, periksa kondisi database, dan tunggu /health 200.
@@ -26,7 +25,7 @@ curl -s -o /dev/null -w "%{http_code}\n" $URL/health
 ```
 
 - Jika database sudah healthy dan /health menjawab 200, pantau alert hingga kembali Normal.
-- deploy < 1 jam lalu -> rollback (langkah 5)
+- deploy < 1 jam lalu dan diduga menyebabkan gangguan -> rollback (langkah 5).
 
 ## 4. Eskalasi
 - 15 menit belum pulih -> panggil IC (Gusta Andika Wahyu Pratama) lewat grup WA kelompok.
@@ -34,5 +33,5 @@ curl -s -o /dev/null -w "%{http_code}\n" $URL/health
 - Data pribadi terdampak? -> Asri Dian P memutuskan, Dewi Kholifah menulis pemberitahuan.
 
 ## 5. Rollback
-- Render: deploy ulang tag image sebelumnya (fitur Rollback di Render)
+- Railway: gunakan deployment sebelumnya yang stabil atau deploy ulang image GHCR dengan tag commit sebelumnya yang telah lulus pengujian.
 - Pulih bila /health 200 dan alert kembali Normal.
